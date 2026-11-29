@@ -638,6 +638,16 @@
         errorServer: "OPPS! Server not found",
         errorRetry: "Try again",
       },
+      mix: {
+        sendingTitle: "Đang gửi... / Sending...",
+        sendingText: "Vui lòng chờ trong giây lát / Please wait a moment",
+        successTitle: "Thành công! / Success!",
+        successText: "Cảm ơn bạn đã xác nhận. Thông tin đã được chuyển đến cô dâu và chú rể rồi nha. / Thank you for your confirmation. Your information has been forwarded to the bride and groom.",
+        errorTitle: "Lỗi! / Error!",
+        errorServer: "OPPS! Không tìm thấy server / Server not found",
+        errorTimeout: "Hết thời gian chờ / Request timed out",
+        errorRetry: "Thử lại / Try again",
+      }
     };
 
     const t = messages[lang] || messages.vi;
@@ -678,7 +688,7 @@
       didOpen: () => Swal.showLoading(),
     });
 
-    const sheetURL = `?sheet=${sheet}`;
+    const sheetURL = `https://script.google.com/macros/s/AKfycbwBXwz3zpV3wq4adglhBVGXfYa2CGyWRrVZ92qaZYQaqXPXk71gEXpeh4xiQR9s2NXo/exec?sheet=${sheet}`;
 
     const controller = new AbortController();
 
@@ -750,13 +760,13 @@
 
   function initRSVP() {
     const form = document.forms["rsvpForm"];
-    const formNhaTrai = document.forms["rsvpFormNhaTrai"];
+    // const formNhaTrai = document.forms["rsvpFormNhaTrai"];
     if (form) {
-      form.addEventListener("submit", (e) => handleFormSubmit(e, "vi", "nha-gai"));
+      form.addEventListener("submit", (e) => handleFormSubmit(e, "mix", "confirm"));
     }
-    if (formNhaTrai) {
-      formNhaTrai.addEventListener("submit", (e) => handleFormSubmit(e, "vi", "nha-trai"));
-    }
+    // if (formNhaTrai) {
+    //   formNhaTrai.addEventListener("submit", (e) => handleFormSubmit(e, "vi", "nha-trai"));
+    // }
   }
 
   function initAnimations() {
